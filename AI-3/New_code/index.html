@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Card Component</title>
+  <style>
+    .card {
+      max-width: 320px;
+      margin: 20px auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card-price {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 15px;
+    }
+
+    .card-features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 15px;
+    }
+
+    .card-features li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .card-btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    .card-btn:hover {
+      background: darkblue;
+    }
+
+    @media (max-width: 400px) {
+      .card {
+        margin: 10px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="pricing-container"></div>
+
+  <script>
+    function Card(title, price, features) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      card.innerHTML = `
+        <h2 class="card-title">${title}</h2>
+        <p class="card-price">${price}</p>
+        <ul class="card-features">
+          ${features.map(feature => `<li>${feature}</li>`).join('')}
+        </ul>
+        <button class="card-btn">Start Trial</button>
+      `;
+
+      return card;
+    }
+
+    const pricingContainer = document.getElementById('pricing-container');
+    const basicCard = Card('Basic Plan', '$9.99 /month', [
+      '1 GB Storage',
+      'Basic Support',
+      'All Core Features'
+    ]);
+
+    pricingContainer.appendChild(basicCard);
+  </script>
+
+</body>
+</html>
